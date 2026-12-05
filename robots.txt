@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://swqsolutions.dev/sitemap.xml
