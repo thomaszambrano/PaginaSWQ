@@ -1,5 +1,11 @@
 {
   "name": "swqsolutions",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "swqsolutions.dev", "custom_domain": true },
+    { "pattern": "www.swqsolutions.dev", "custom_domain": true }
+  ]
 }
