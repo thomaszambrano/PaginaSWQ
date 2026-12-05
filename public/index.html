@@ -17,116 +17,128 @@
 @font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
-body{margin:0;background:#0C0F14}a{color:#1F6F9F}a:hover{color:#0C0F14}#contacto a:hover{color:#FFFFFF}header a:hover{color:#FFFFFF}a:focus-visible,button:focus-visible{outline:3px solid #1F6F9F;outline-offset:3px}
-.op{background:#FFFFFF;color:#0C0F14}.op[aria-pressed="true"]{background:#0C0F14;color:#FFFFFF}</style>
+
+:root{--negro:#0C0F14;--celeste:#8ED1FC;--azul:#1F6F9F;--gris:#4A5260;--claro:#C5CCD6;--niebla:#EEF1F5;--borde:#69748A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--niebla);color:var(--negro);font:400 18px/1.55 Figtree,sans-serif}
+h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,48px);line-height:1.08}
+h3{font-size:24px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:3px}
+.claro :focus-visible{outline-color:var(--azul)}
+.ancho{max-width:1120px;margin:0 auto;padding:0 24px}
+.oscuro{background:var(--negro);color:#fff}
+header.ancho{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+header img{display:block;width:132px;height:auto;margin-left:-5px}
+.boton{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none}
+.boton.celeste{background:var(--celeste);color:var(--negro)}
+.boton.linea{border:2px solid var(--borde)}
+.boton:hover{filter:brightness(1.1);text-decoration:underline}
+.inicio{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;padding-top:48px;padding-bottom:104px}
+h1{font-size:clamp(42px,6.2vw,72px);line-height:1.02}
+.bajada{font-size:21px;color:var(--claro);margin:24px 0 32px;max-width:30em}
+.opciones{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.op{min-height:48px;padding:12px 22px;border:2px solid var(--borde);border-radius:24px 24px 24px 6px;background:transparent;color:#fff;font:600 18px/1.3 Figtree,sans-serif;text-align:left;cursor:pointer}
+.op:hover{border-color:var(--celeste)}
+.op[aria-pressed="true"]{background:var(--celeste);border-color:var(--celeste);color:var(--negro)}
+.charla{position:relative;display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.globo{max-width:82%;padding:15px 20px;border-radius:24px 24px 6px 24px;background:#fff;color:var(--negro);align-self:flex-end}
+.fila{display:flex;gap:10px;align-items:flex-end}
+.fila img{width:96px;height:96px;object-fit:contain;flex:none}
+.fila .globo{align-self:auto;background:var(--celeste);border-radius:24px 24px 24px 6px}
+.muestra{background:#fff;color:var(--negro);border-radius:20px;padding:22px;min-height:218px}
+.muestra h3{margin-bottom:14px}
+.muestra ul{list-style:none;margin:0;padding:0}
+.muestra li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--claro);font-size:16px}
+.muestra li span:last-child{color:var(--gris);text-align:right}
+.muestra li span.alerta{white-space:nowrap;align-self:flex-start;color:var(--negro);font-weight:600;background:var(--celeste);border-radius:99px;padding:0 10px}
+.nota{font-size:14px;color:var(--claro)}
+.charla .boton{align-self:flex-start;margin-top:6px}
+.entra{animation:entra .35s ease-out both}
+.entra:nth-of-type(2){animation-delay:.12s}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.entra{animation:none}html{scroll-behavior:auto}}
+.servicios{display:grid;grid-template-columns:4fr 7fr;gap:56px;padding-top:104px;padding-bottom:104px}
+.servicios dl{margin:0}
+.servicios dl div{padding:26px 0;border-top:2px solid var(--negro)}
+.servicios dt{font:600 clamp(26px,3vw,34px)/1.15 Fredoka,sans-serif}
+.servicios dd{margin:6px 0 0;color:var(--gris)}
+.proceso{background:#fff}
+.proceso .ancho{padding-top:96px;padding-bottom:96px}
+.cabeza{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.cabeza h2{max-width:13em}
+.cabeza img{width:220px;height:200px;object-fit:cover;border-radius:28px 28px 28px 6px;background:var(--negro)}
+.pasos{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:p}
+.pasos li{counter-increment:p;border-top:3px solid var(--negro);padding:0 24px 0 0;position:relative;color:var(--gris)}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;margin:-23px 0 20px;border-radius:50% 50% 50% 8px;background:var(--celeste);color:var(--negro);font:600 22px Fredoka,sans-serif}
+.pasos h3{color:var(--negro);margin-bottom:8px}
+.quien{background:var(--celeste)}
+.quien .ancho{display:grid;grid-template-columns:4fr 7fr;gap:56px;padding-top:96px;padding-bottom:96px}
+.quien p{font:500 clamp(23px,2.6vw,30px)/1.4 Fredoka,sans-serif}
+.contacto{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding-top:96px;padding-bottom:96px}
+.contacto p{color:var(--claro);margin:16px 0 32px}
+.contacto .acciones{display:flex;flex-wrap:wrap;gap:12px}
+.contacto img{width:300px;height:300px;object-fit:contain}
+.datos{font-size:16px}
+footer{border-top:1px solid var(--gris);padding:24px;text-align:center;font-size:15px;color:var(--claro)}
+@media (max-width:860px){
+ .inicio,.servicios,.contacto,.quien .ancho{grid-template-columns:1fr;gap:40px}
+ .inicio{padding-top:24px;padding-bottom:72px}
+ .servicios{padding-top:72px;padding-bottom:72px}
+ .pasos{grid-template-columns:1fr;margin-left:21px;border-left:3px solid var(--negro)}
+ .pasos li{border-top:0;padding:0 0 32px 40px}
+ .pasos li::before{position:absolute;left:-24px;top:-6px;margin:0}
+ .cabeza img{display:none}
+ .contacto img{width:200px;height:200px;justify-self:center}
+ .opciones{gap:8px}
+ .op{font-size:16px}
+ .charla{scroll-margin-top:16px}
+ .muestra li span:last-child{white-space:nowrap}
+ .fila img{width:68px;height:68px}
+}
+</style>
 </head>
 <body>
-<div style="width:100%;background:#EEF1F5;color:#0C0F14;font-family:Figtree,sans-serif;font-size:18px;line-height:1.55">
-
-<header style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
-<img src="img/logo.svg" alt="SWQ Solutions" style="width:120px;height:68px;object-fit:contain">
-<a href="#contacto" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#0C0F14;color:#FFFFFF;text-decoration:none;font-weight:600">Escríbenos</a>
-</header>
-
-<main>
-<section style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:32px 24px 88px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-<div style="flex:1 1 min(100%,440px);min-width:0;display:flex;flex-direction:column;gap:24px">
-<h1 style="margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(38px,7vw,60px);line-height:1.05">¿Qué te quita más tiempo en tu negocio?</h1>
-<p style="margin:0;max-width:520px;font-size:21px;color:#4A5260">Elige una. Así empezaríamos a resolverlo con software e inteligencia artificial, hecho para tu forma de trabajar.</p>
-<div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px">
-<button type="button" class="op" data-i="0" aria-pressed="true" style="min-height:48px;padding:12px 24px;border:2px solid #0C0F14;border-radius:28px 28px 28px 6px;font-family:Figtree,sans-serif;font-size:18px;font-weight:600;text-align:left;cursor:pointer">Responder los mismos mensajes</button>
-<button type="button" class="op" data-i="1" aria-pressed="false" style="min-height:48px;padding:12px 24px;border:2px solid #0C0F14;border-radius:28px 28px 28px 6px;font-family:Figtree,sans-serif;font-size:18px;font-weight:600;text-align:left;cursor:pointer">Saber qué hay en bodega</button>
-<button type="button" class="op" data-i="2" aria-pressed="false" style="min-height:48px;padding:12px 24px;border:2px solid #0C0F14;border-radius:28px 28px 28px 6px;font-family:Figtree,sans-serif;font-size:18px;font-weight:600;text-align:left;cursor:pointer">Seguir a mis clientes</button>
-<button type="button" class="op" data-i="3" aria-pressed="false" style="min-height:48px;padding:12px 24px;border:2px solid #0C0F14;border-radius:28px 28px 28px 6px;font-family:Figtree,sans-serif;font-size:18px;font-weight:600;text-align:left;cursor:pointer">Encontrar información en documentos</button>
-</div>
-</div>
-<div style="flex:1 1 min(100%,420px);min-width:0;box-sizing:border-box;border-radius:40px;background:#0C0F14;color:#FFFFFF;padding:32px;display:flex;flex-direction:column;gap:16px;min-height:600px" aria-live="polite">
-<p style="margin:0;align-self:flex-end;max-width:85%;padding:16px 20px;border-radius:24px 24px 6px 24px;background:#FFFFFF;color:#0C0F14"><span id="c-owner">Paso el día respondiendo precios y horarios.</span></p>
-<p style="margin:0;align-self:flex-start;max-width:85%;padding:16px 20px;border-radius:24px 24px 24px 6px;background:#8ED1FC;color:#0C0F14"><span id="c-reply">¿Qué te preguntan más y por dónde te escriben?</span></p>
-<div style="border:1px solid #4A5260;border-radius:20px;padding:20px">
-<p style="margin:0;font-family:Fredoka,sans-serif;font-size:22px"><span id="c-build">Un asistente de chat</span></p>
-<p style="margin:8px 0 0;color:#C5CCD6"><span id="c-detail">Responde lo repetido y te pasa a ti lo que necesita una persona.</span></p>
-</div>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
-<span style="font-size:15px;color:#C5CCD6">Conversación de ejemplo</span>
-<img src="img/orbi-escucha.webp" alt="Orbi, el asistente de SWQ, escuchando" style="width:220px;height:220px;object-fit:contain">
-</div>
+<div class="oscuro">
+<header class="ancho"><img src="img/logo-oscuro.svg" alt="SWQ Solutions"><a class="boton linea" href="#contacto">Escríbenos</a></header>
+<section class="ancho inicio">
+<div><h1>¿Qué te quita más tiempo en tu negocio?</h1>
+<p class="bajada">Elige una y mira cómo empezaríamos a resolverla con software e inteligencia artificial.</p>
+<div class="opciones" role="group" aria-label="Problemas frecuentes"><button type="button" class="op" data-i="0" aria-pressed="true">Responder los mismos mensajes</button><button type="button" class="op" data-i="1" aria-pressed="false">Saber qué hay en bodega</button><button type="button" class="op" data-i="2" aria-pressed="false">Seguir a mis clientes</button><button type="button" class="op" data-i="3" aria-pressed="false">Encontrar información en documentos</button></div></div>
+<div class="charla" id="charla" aria-live="polite">
+<p class="globo entra" id="c-owner">Paso el día respondiendo precios y horarios.</p>
+<div class="fila entra"><img src="img/orbi-escucha.webp" alt="Orbi escuchando"><p class="globo" id="c-reply">¿Qué te preguntan más y por dónde te escriben?</p></div>
+<div class="muestra entra"><h3 id="c-build">Un asistente de chat</h3><ul id="c-rows"><li><span>“¿Hasta qué hora abren?”</span><span>Responde solo</span></li><li><span>“¿Cuánto vale el domicilio?”</span><span>Responde solo</span></li><li><span>“Quiero cambiar mi pedido”</span><span class=alerta>Te lo pasa a ti</span></li></ul></div>
+<p class="nota">Ejemplo con datos ficticios.</p>
+<a class="boton celeste" id="c-wa" href="https://wa.me/573135571092?text=Hola%20Thomas%2C%20vi%20tu%20p%C3%A1gina.%20Quiero%20hablar%20sobre%20esto%3A%20responder%20los%20mismos%20mensajes." target="_blank" rel="noopener">Hablar de esto por WhatsApp</a>
 </div>
 </section>
-
-<section style="background:#FFFFFF">
-<div style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:88px 24px;display:flex;flex-direction:column;gap:32px">
-<h2 style="margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(30px,5vw,40px)">Lo que podemos construir</h2>
-<div style="display:flex;flex-direction:column">
-
-<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:24px 0;border-top:1px solid #C5CCD6">
-<h3 style="margin:0;flex:1 1 min(100%,340px);font-family:Fredoka,sans-serif;font-weight:500;font-size:28px">Agentes de chat</h3>
-<p style="margin:0;flex:1 1 min(100%,440px);color:#4A5260">Para preguntas frecuentes, pedidos y citas.</p>
 </div>
-
-<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:24px 0;border-top:1px solid #C5CCD6">
-<h3 style="margin:0;flex:1 1 min(100%,340px);font-family:Fredoka,sans-serif;font-weight:500;font-size:28px">Páginas web</h3>
-<p style="margin:0;flex:1 1 min(100%,440px);color:#4A5260">Para que te encuentren, vean lo que vendes y te escriban.</p>
-</div>
-
-<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:24px 0;border-top:1px solid #C5CCD6">
-<h3 style="margin:0;flex:1 1 min(100%,340px);font-family:Fredoka,sans-serif;font-weight:500;font-size:28px">Inventarios y CRM</h3>
-<p style="margin:0;flex:1 1 min(100%,440px);color:#4A5260">Para ordenar productos, clientes y pendientes, desde lo básico hasta lo complejo.</p>
-</div>
-
-<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:24px 0;border-top:1px solid #C5CCD6">
-<h3 style="margin:0;flex:1 1 min(100%,340px);font-family:Fredoka,sans-serif;font-weight:500;font-size:28px">Consulta de documentos</h3>
-<p style="margin:0;flex:1 1 min(100%,440px);color:#4A5260">Para preguntar sobre manuales, contratos o procedimientos de tu negocio.</p>
-</div>
-
-<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:24px 0;border-top:1px solid #C5CCD6">
-<h3 style="margin:0;flex:1 1 min(100%,340px);font-family:Fredoka,sans-serif;font-weight:500;font-size:28px">Desarrollo a la medida</h3>
-<p style="margin:0;flex:1 1 min(100%,440px);color:#4A5260">Para lo que no cabe en las opciones anteriores. Lo revisamos juntos.</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<section style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:88px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-<div style="flex:1 1 min(100%,520px);min-width:0">
-<h2 style="margin:0 0 32px;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(30px,5vw,40px)">Primero escuchamos, después construimos</h2>
-<ol style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:20px">
-<li><strong>Nos cuentas el problema</strong> con tus palabras, sin tecnicismos.</li>
-<li><strong>Te mostramos una muestra</strong> pequeña con tu caso, antes de que decidas.</li>
-<li><strong>Construimos lo acordado</strong> y lo revisas con nosotros.</li>
-<li><strong>Te enseñamos a usarlo</strong> y acordamos el soporte.</li>
-</ol>
-</div>
-<img src="img/orbi-senala.webp" alt="Orbi señalando los pasos" style="flex:0 1 min(100%,380px);max-width:100%;height:380px;object-fit:contain;border-radius:40px;background:#0C0F14;transform:scaleX(1)">
-</section>
-
-<section style="background:#8ED1FC">
-<div style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:72px 24px;display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(30px,5vw,40px)">Hablas con quien lo construye</h2>
-<p style="margin:0;max-width:640px;font-size:21px">Soy Thomas, desarrollador de software en Medellín y creador de SWQ Solutions. Trabajo con negocios formales e informales, empezando por lo que más falta les hace.</p>
-</div>
-</section>
-
-<section id="contacto" style="background:#0C0F14;color:#FFFFFF">
-<div style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:88px 24px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between">
-<div style="flex:1 1 min(100%,480px);min-width:0;display:flex;flex-direction:column;gap:20px">
-<h2 style="margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(34px,6vw,48px);line-height:1.1">Cuéntanos cómo trabajas hoy</h2>
-<p style="margin:0;color:#C5CCD6">Con un mensaje corto basta para empezar.</p>
-<p style="margin:0;font-size:22px;overflow-wrap:anywhere">WhatsApp: <a href="https://wa.me/573135571092" target="_blank" rel="noopener" style="color:#8ED1FC">+57 313 557 1092</a><br>Correo: <a href="mailto:solutionsswq@gmail.com" style="color:#8ED1FC">solutionsswq@gmail.com</a></p>
-</div>
-<img src="img/orbi-saludo.webp" alt="Orbi saludando" style="width:320px;max-width:100%;height:320px;object-fit:contain">
-</div>
-</section>
+<main class="claro">
+<section class="ancho servicios"><h2>Lo que podemos construir</h2><dl><div><dt>Agentes de chat</dt><dd>Para preguntas frecuentes, pedidos y citas.</dd></div><div><dt>Páginas web</dt><dd>Para que te encuentren, vean lo que vendes y te escriban.</dd></div><div><dt>Inventarios y CRM</dt><dd>Para ordenar productos, clientes y pendientes, desde lo básico hasta lo complejo.</dd></div><div><dt>Consulta de documentos</dt><dd>Para preguntar sobre manuales, contratos o procedimientos de tu negocio.</dd></div><div><dt>Desarrollo a la medida</dt><dd>Para lo que no cabe en las opciones anteriores. Lo revisamos juntos.</dd></div></dl></section>
+<section class="proceso"><div class="ancho"><div class="cabeza"><h2>Primero escuchamos, después construimos</h2><img src="img/orbi-senala.webp" alt=""></div><ol class="pasos"><li><h3>Nos cuentas el problema</h3><p>Con tus palabras, sin tecnicismos.</p></li><li><h3>Te mostramos una muestra</h3><p>Pequeña y con tu caso, antes de que decidas.</p></li><li><h3>Construimos lo acordado</h3><p>Y lo revisas con nosotros.</p></li><li><h3>Te enseñamos a usarlo</h3><p>Y acordamos el soporte.</p></li></ol></div></section>
+<section class="quien"><div class="ancho"><h2>Hablas con quien lo construye</h2><p>Soy Thomas, desarrollador de software en Medellín y creador de SWQ Solutions. Trabajo con negocios formales e informales, empezando por lo que más falta les hace.</p></div></section>
 </main>
-<footer style="background:#0C0F14;color:#C5CCD6;border-top:1px solid #4A5260;padding:24px;text-align:center;font-size:15px">SWQ Solutions</footer>
+<div class="oscuro">
+<section id="contacto" class="ancho contacto"><div><h2>Cuéntanos cómo trabajas hoy</h2><p>Con un mensaje corto basta para empezar.</p>
+<div class="acciones"><a class="boton celeste" href="https://wa.me/573135571092?text=Hola%20Thomas%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20contarte%20c%C3%B3mo%20trabajo%20hoy." target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="boton linea" href="mailto:solutionsswq@gmail.com">Enviar un correo</a></div>
+<p class="datos">+57 313 557 1092<br>solutionsswq@gmail.com</p></div><img src="img/orbi-saludo.webp" alt="Orbi saludando"></section>
+<footer>SWQ Solutions</footer>
 </div>
 <script>
-const casos=[{"owner": "Paso el día respondiendo precios y horarios.", "reply": "¿Qué te preguntan más y por dónde te escriben?", "build": "Un asistente de chat", "detail": "Responde lo repetido y te pasa a ti lo que necesita una persona."}, {"owner": "Me entero de que algo se acabó cuando el cliente lo pide.", "reply": "¿Cómo anotas hoy lo que entra y lo que sale?", "build": "Un inventario sencillo", "detail": "Registra movimientos y avisa cuando un producto está por acabarse."}, {"owner": "Se me olvida volver a escribirle a quien pidió información.", "reply": "¿Dónde guardas hoy esos contactos?", "build": "Un CRM a tu medida", "detail": "Muestra a quién hay que escribir y en qué quedó cada conversación."}, {"owner": "La respuesta está en algún PDF, pero nadie la encuentra.", "reply": "¿Qué documentos consultan más?", "build": "Un buscador con IA para tus documentos", "detail": "Responde preguntas y muestra de qué documento salió la respuesta."}];
+const casos=[{"owner": "Paso el día respondiendo precios y horarios.", "reply": "¿Qué te preguntan más y por dónde te escriben?", "build": "Un asistente de chat", "rows": "<li><span>“¿Hasta qué hora abren?”</span><span>Responde solo</span></li><li><span>“¿Cuánto vale el domicilio?”</span><span>Responde solo</span></li><li><span>“Quiero cambiar mi pedido”</span><span class=alerta>Te lo pasa a ti</span></li>", "wa": "https://wa.me/573135571092?text=Hola%20Thomas%2C%20vi%20tu%20p%C3%A1gina.%20Quiero%20hablar%20sobre%20esto%3A%20responder%20los%20mismos%20mensajes."}, {"owner": "Me entero de que algo se acabó cuando el cliente lo pide.", "reply": "¿Cómo anotas hoy lo que entra y lo que sale?", "build": "Un inventario sencillo", "rows": "<li><span>Café molido</span><span>24 unidades</span></li><li><span>Vasos de 12 oz</span><span>180 unidades</span></li><li><span>Leche entera</span><span class=alerta>Quedan 3</span></li>", "wa": "https://wa.me/573135571092?text=Hola%20Thomas%2C%20vi%20tu%20p%C3%A1gina.%20Quiero%20hablar%20sobre%20esto%3A%20saber%20qu%C3%A9%20hay%20en%20bodega."}, {"owner": "Se me olvida volver a escribirle a quien pidió información.", "reply": "¿Dónde guardas hoy esos contactos?", "build": "Un CRM a tu medida", "rows": "<li><span>Laura, pidió cotización</span><span class=alerta>Escribirle hoy</span></li><li><span>Andrés, preguntó por talla</span><span>El jueves</span></li><li><span>Marta, ya compró</span><span>Al día</span></li>", "wa": "https://wa.me/573135571092?text=Hola%20Thomas%2C%20vi%20tu%20p%C3%A1gina.%20Quiero%20hablar%20sobre%20esto%3A%20seguir%20a%20mis%20clientes."}, {"owner": "La respuesta está en algún PDF, pero nadie la encuentra.", "reply": "¿Qué documentos consultan más?", "build": "Un buscador con IA para tus documentos", "rows": "<li><span>Pregunta</span><span>¿Cuánto dura la garantía?</span></li><li><span>Respuesta</span><span>Seis meses desde la compra</span></li><li><span>Fuente</span><span class=alerta>Manual de ventas, página 4</span></li>", "wa": "https://wa.me/573135571092?text=Hola%20Thomas%2C%20vi%20tu%20p%C3%A1gina.%20Quiero%20hablar%20sobre%20esto%3A%20encontrar%20informaci%C3%B3n%20en%20documentos."}];
 const botones=document.querySelectorAll('.op');
 botones.forEach(b=>b.addEventListener('click',()=>{
   botones.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
-  for(const [k,v] of Object.entries(casos[b.dataset.i])) document.getElementById('c-'+k).textContent=v;
+  const c=casos[b.dataset.i];
+  for(const k of ['owner','reply','build']) document.getElementById('c-'+k).textContent=c[k];
+  document.getElementById('c-rows').innerHTML=c.rows;
+  document.getElementById('c-wa').href=c.wa;
+  if(matchMedia('(max-width:860px)').matches) document.getElementById('charla').scrollIntoView({block:'nearest'});
+  document.querySelectorAll('.entra').forEach(e=>{e.style.animationName='none';e.offsetWidth;e.style.animationName='';});
 }));
 </script>
 </body>
